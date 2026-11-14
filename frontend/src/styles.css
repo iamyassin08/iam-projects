@@ -66,6 +66,8 @@
 
 @layer components {
   .panel {
+    /* min-w-0: a grid item otherwise grows to its widest unwrapped line and pushes the page sideways on phones */
+    min-width: 0;
     @apply rounded-2xl border border-white/[0.07] bg-zinc-900/60 backdrop-blur-sm shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset];
   }
   .input {
