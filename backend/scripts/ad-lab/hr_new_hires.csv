@@ -1,0 +1,13 @@
+EmployeeId,FirstName,LastName,Role,Manager,StartDate
+E1001,Amina,Yusuf,Finance-Analyst,,2027-01-04
+E1002,Daniel,Ortiz,Finance-Approver,,2027-01-04
+E1003,Jamal,Hassan,IT-Support,,2027-01-04
+E1004,Priya,Nair,IT-Engineer,,2027-01-04
+E1005,Megan,Reed,Marketing-Coord,,2027-01-04
+E1006,Samuel,Okafor,Marketing-Coord,,2027-01-04
+E1007,Laila,Rahman,HR-Generalist,,2027-01-04
+E1008,Grace,Kim,Clinical-Nurse,,2027-01-04
+E1009,Omar,Farouk,Clinical-Nurse,,2027-01-04
+E1010,Rosa,Diaz,Clinical-Reception,,2027-01-04
+E1011,Tariq,Malik,Finance-Analyst,E1002,2027-01-11
+E1012,Hana,Ito,IT-Support,E1004,2027-01-11
