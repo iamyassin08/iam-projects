@@ -6,6 +6,8 @@ A working Identity & Access Management platform that does the real jobs of an IA
 
 **New here? Open the [Project guide](https://iam.assafwahinc.com/#guide)** or the [**Help & lab guides**](https://iam.assafwahinc.com/#help) (every lab step mapped to where it's done in the app, plus copy-paste AI mentor prompts for doing each lab on Entra ID, Okta, AWS or Keycloak). The Project guide maps the 10 standard IAM analyst projects to the live modules, with screenshots, how each was built, the same steps on Entra ID / Okta / AWS, STAR interview stories and resume bullets.
 
+**Preparing for interviews?** Read [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) (the 7 questions IAM interviews keep asking, answered with this app, plus STAR stories) and [docs/VENDOR-TRACKS.md](docs/VENDOR-TRACKS.md) (each module mapped to Entra ID, Okta, SailPoint, CyberArk and Ping, and which projects to lead with for Analyst, Engineer, IGA, PAM and Cloud IAM roles). New: [Project 0, an Active Directory + PowerShell lab](backend/scripts/ad-lab/).
+
 ![Security posture overview](docs/screenshots/overview.jpg)
 
 > All people and data are fictional. Product names (Workday, Entra ID, Epic…) only label the *type* of system being simulated; nothing connects to real services.
@@ -14,6 +16,7 @@ A working Identity & Access Management platform that does the real jobs of an IA
 
 | # | Project | Live module | Key skills |
 |---|---|---|---|
+| 0 | Active Directory foundation | [`backend/scripts/ad-lab/`](backend/scripts/ad-lab/) | OUs, security groups, PowerShell joiner/mover/leaver, access audit report, Graph MFA report |
 | 1 | User lifecycle management | [Joiner · Mover · Leaver](https://iam.assafwahinc.com/#jml), [SCIM 2.0](https://iam.assafwahinc.com/#scim) | JML, birthright RBAC, SCIM 2.0, deprovisioning |
 | 2 | Role-based access control | [Role matrix](https://iam.assafwahinc.com/#roles), [Access requests](https://iam.assafwahinc.com/#requests) | RBAC, SoD, request & approval |
 | 3 | SSO & federation | [Single sign-on](https://iam.assafwahinc.com/#sso) | OIDC, OAuth 2.0 + PKCE, JWT/JWKS, SAML |
@@ -209,16 +212,16 @@ volume, and every person, company and IP address in the seed data is fictional (
 ```
 backend/              Go API (stdlib only): main.go (routes) · lifecycle.go · scim.go · certify.go · pam.go · risk.go · lab.go
                       idp.go · sso.go · jose.go · conditional.go · signins.go · vault.go · cloudiam.go · hrfeed.go · hardening.go · *_test.go
-  backend/scripts/    iamctl.py (Python, stdlib only) · IamCtl.ps1 · hr_feed_sample.csv
+  backend/scripts/    iamctl.py (Python, stdlib only) · IamCtl.ps1 · hr_feed_sample.csv · ad-lab/ (AD + PowerShell lab)
   backend/keycloak/   realm-assafwah.json (realm as code) · saml-lab-client.json
 frontend/             React SPA: src/App.jsx (shell + nav) · src/ui.jsx · src/components.jsx · src/guide.js · src/help.js · src/pages/*.jsx
-docs/                 LAB-FRAMEWORK.md · CONTROLS.md · SCIM.md · IAM-CONCEPTS.md · DEPLOY-COOLIFY.md · IDENTITY-SECURITY.md · KEYCLOAK.md
+docs/                 LAB-FRAMEWORK.md · CONTROLS.md · SCIM.md · IAM-CONCEPTS.md · DEPLOY-COOLIFY.md · IDENTITY-SECURITY.md · KEYCLOAK.md · INTERVIEW-PREP.md · VENDOR-TRACKS.md
 .github/workflows/    deploy.yml: test, build, then trigger the Coolify deploy on every push to main
 ```
 
 ## Ideas to extend
 
-Require sign-in for approvals (approver group) · SAML IdP endpoint · passkeys / WebAuthn · Postgres storage · outbound SCIM connectors to real apps · approval workflows for high-risk JIT roles · peer-group outlier analysis for risk · OAuth 2.0 client credentials for SCIM.
+Require sign-in for approvals (approver group) · SAML IdP endpoint · passkeys / WebAuthn · Postgres storage · outbound SCIM connectors to real apps · approval workflows for high-risk JIT roles · peer-group outlier analysis for risk · OAuth 2.0 client credentials for SCIM · Interview prep page in the SPA (render docs/INTERVIEW-PREP.md) · import the AD lab as a target system for reconciliation.
 
 ---
 
